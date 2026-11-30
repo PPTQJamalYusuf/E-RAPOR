@@ -372,19 +372,25 @@ export default function SantriList({ santriList, onSelectInput, onSelectPrint, o
           </div>
         ) : (
           filteredSantri.map((santri, idx) => {
-            const calc = hitungRapor(santri.nilaiJuz || {});
-            const colorInfo = PREDIKAT_COLORS[calc.predikatAkhir] || PREDIKAT_COLORS['-'];
+            const isTahsin = Boolean(santri.is_tahsin);
+            const calcTahfidz = hitungRapor(santri.nilaiJuz || {});
+            const calcTahsin = isTahsin ? hitungRaporTahsin(santri.nilaiTahsin || {}) : null;
+            const effectiveCalc = (isTahsin && calcTahsin && calcTahsin.count > 0)
+              ? calcTahsin
+              : calcTahfidz;
+            const colorInfo = PREDIKAT_COLORS[effectiveCalc.predikatAkhir] || PREDIKAT_COLORS['-'];
 
             return (
               <div key={santri.id} className="santri-mobile-card">
                 <div className="mobile-card-header">
                   <div className="mobile-card-identity">
                     <div className="mobile-card-rank">
-                      {santri.ranking !== '-' ? `#${santri.ranking}` : `#${idx + 1}`}
+                      {idx + 1}
                     </div>
-                    <div>
-                      <div className="mobile-card-name" style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                        <span>{santri.nama}</span>
+                    <div className="mobile-card-identity-text">
+                      <div className="mobile-card-name">{santri.nama}</div>
+                      <div className="mobile-card-meta">
+                        <span>NIS: <strong>{santri.nis || santri.id}</strong> • <strong>{formatNamaKelas(santri.kelas)}</strong></span>
                         {currentUser?.role === 'admin' ? (
                           <button
                             type="button"
@@ -404,9 +410,6 @@ export default function SantriList({ santriList, onSelectInput, onSelectPrint, o
                           )
                         )}
                       </div>
-                      <div className="mobile-card-meta">
-                        NIS: <strong>{santri.nis || santri.id}</strong> • <strong>{formatNamaKelas(santri.kelas)}</strong>
-                      </div>
                     </div>
                   </div>
                   <span
@@ -414,30 +417,35 @@ export default function SantriList({ santriList, onSelectInput, onSelectPrint, o
                     style={{
                       background: colorInfo.bg,
                       color: colorInfo.text,
-                      border: `1px solid ${colorInfo.border}`
+                      border: `1px solid ${colorInfo.border}`,
+                      flexShrink: 0
                     }}
                   >
-                    {calc.predikatAkhir}
+                    {effectiveCalc.count > 0 ? effectiveCalc.predikatAkhir : '-'}
                   </span>
                 </div>
 
-                <div className="mobile-card-stats-grid">
+                <div className="mobile-card-stats-grid" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
                   <div className="mobile-stat-col">
-                    <div className="mobile-stat-label">Hafalan Diuji</div>
-                    <div className="mobile-stat-value">
-                      {calc.count > 0 ? `${calc.count} Juz` : '—'}
+                    <div className="mobile-stat-label">{isTahsin ? 'Program / Hafalan' : 'Hafalan Diuji'}</div>
+                    <div className="mobile-stat-value" style={{ color: isTahsin ? '#047857' : undefined }}>
+                      {isTahsin ? (
+                        santri.jumlahHafalan && String(santri.jumlahHafalan).trim() !== '' ? (
+                          santri.jumlahHafalan
+                        ) : calcTahfidz.count > 0 ? (
+                          `${calcTahfidz.count} Juz`
+                        ) : (
+                          'Tahsin'
+                        )
+                      ) : (
+                        calcTahfidz.count > 0 ? `${calcTahfidz.count} Juz` : '—'
+                      )}
                     </div>
                   </div>
                   <div className="mobile-stat-col">
                     <div className="mobile-stat-label">Rata-rata</div>
-                    <div className="mobile-stat-value" style={{ color: calc.count > 0 ? '#15803d' : '#94a3b8' }}>
-                      {calc.count > 0 ? calc.rataRata : '—'}
-                    </div>
-                  </div>
-                  <div className="mobile-stat-col">
-                    <div className="mobile-stat-label">Ranking</div>
-                    <div className="mobile-stat-value" style={{ color: '#d97706' }}>
-                      {santri.ranking !== '-' ? `#${santri.ranking}` : '—'}
+                    <div className="mobile-stat-value" style={{ color: effectiveCalc.count > 0 ? '#15803d' : '#94a3b8' }}>
+                      {effectiveCalc.count > 0 ? effectiveCalc.rataRata : '—'}
                     </div>
                   </div>
                 </div>

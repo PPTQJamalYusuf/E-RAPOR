@@ -878,8 +878,15 @@ body {
 
 .mobile-card-identity {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.65rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.mobile-card-identity-text {
+  flex: 1;
+  min-width: 0;
 }
 
 .mobile-card-rank {
@@ -901,13 +908,18 @@ body {
   font-size: 0.96rem;
   font-weight: 700;
   color: var(--slate-900);
-  line-height: 1.25;
+  line-height: 1.3;
+  word-break: break-word;
 }
 
 .mobile-card-meta {
   font-size: 0.78rem;
   color: var(--slate-500);
-  margin-top: 2px;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .mobile-card-stats-grid {
