@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { X, Save, MessageSquare, AlertTriangle, Volume2 } from 'lucide-react';
 import { 
   getPredikat, 
+  getPredikatTahsin,
   hitungRapor, 
   hitungRaporTahsin, 
   KRITERIA_TAHSIN, 
@@ -393,7 +394,7 @@ export default function InputNilaiModal({ santri, onClose, onSave }) {
                   <tbody>
                     {KRITERIA_TAHSIN.map((k, idx) => {
                       const val = nilaiTahsin[k.id] !== undefined ? nilaiTahsin[k.id] : '';
-                      const pred = val !== '' ? getPredikat(val) : '';
+                      const pred = val !== '' ? getPredikatTahsin(val) : '';
                       const pColor = PREDIKAT_COLORS[pred] || PREDIKAT_COLORS['-'];
                       return (
                         <tr key={k.id}>

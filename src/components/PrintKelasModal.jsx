@@ -9,6 +9,7 @@ import {
   formatNamaKelas,
   SEMESTER_BILINGUAL,
   PREDIKAT_LABEL_ID,
+  PREDIKAT_TAHSIN_LABEL_ID,
   PREDIKAT_COLORS,
   KRITERIA_TAHSIN,
   getCatatanTahfidz,
@@ -338,7 +339,7 @@ export default function PrintKelasModal({ santriList, initialKelas, currentPerio
                           <span className="arabic" style={{ fontSize: '11.5pt', fontWeight: 'bold', color: '#000000' }}>{pred}</span>
                           {' '}
                           <span style={{ fontSize: '8pt', fontFamily: 'Calibri, sans-serif', fontWeight: 600, color: '#000000' }}>
-                            ({PREDIKAT_LABEL_ID[pred] || pred})
+                            ({PREDIKAT_TAHSIN_LABEL_ID[pred] || pred})
                           </span>
                         </span>
                       ) : '—'}
@@ -377,7 +378,7 @@ export default function PrintKelasModal({ santriList, initialKelas, currentPerio
                     </span>
                     {' '}
                     <span style={{ fontSize: '8.5pt', fontWeight: 600, color: '#000000', fontFamily: 'Calibri, sans-serif' }}>
-                      ({PREDIKAT_LABEL_ID[calcTahsin.predikatAkhir] || calcTahsin.predikatAkhir})
+                      ({PREDIKAT_TAHSIN_LABEL_ID[calcTahsin.predikatAkhir] || calcTahsin.predikatAkhir})
                     </span>
                   </span>
                 ) : '—'}
@@ -391,11 +392,11 @@ export default function PrintKelasModal({ santriList, initialKelas, currentPerio
               <span>Kriteria Kelulusan <span className="arabic">(معيار التقدير)</span>:</span>
             </div>
             <div className="legenda-items">
-              <span className="legenda-chip">95–100: <strong className="arabic">ممتاز</strong> (Sangat Baik)</span>
-              <span className="legenda-chip">90–94: <strong className="arabic">جيّد جدا</strong> (Baik Sekali)</span>
-              <span className="legenda-chip">85–89: <strong className="arabic">جيّد</strong> (Baik)</span>
-              <span className="legenda-chip">80–84: <strong className="arabic">مقبول</strong> (Cukup)</span>
-              <span className="legenda-chip">&lt;80: <strong className="arabic">راسب</strong> (Mengulang)</span>
+              <span className="legenda-chip">90–100: <strong className="arabic">ممتاز</strong> (Istimewa)</span>
+              <span className="legenda-chip">80–89: <strong className="arabic">جيّد جدا</strong> (Baik Sekali)</span>
+              <span className="legenda-chip">70–79: <strong className="arabic">جيّد</strong> (Baik)</span>
+              <span className="legenda-chip">60–69: <strong className="arabic">مقبول</strong> (Cukup)</span>
+              <span className="legenda-chip">&lt;60: <strong className="arabic">راسب</strong> (Tidak Lulus)</span>
             </div>
           </div>
 
@@ -998,7 +999,7 @@ export default function PrintKelasModal({ santriList, initialKelas, currentPerio
                                 whiteSpace: 'nowrap'
                               }}
                             >
-                              <strong className="arabic">{effectiveCalc.predikatAkhir}</strong> {PREDIKAT_LABEL_ID[effectiveCalc.predikatAkhir] ? `(${PREDIKAT_LABEL_ID[effectiveCalc.predikatAkhir]})` : ''}
+                              <strong className="arabic">{effectiveCalc.predikatAkhir}</strong> {(isTahsin ? PREDIKAT_TAHSIN_LABEL_ID : PREDIKAT_LABEL_ID)[effectiveCalc.predikatAkhir] ? `(${(isTahsin ? PREDIKAT_TAHSIN_LABEL_ID : PREDIKAT_LABEL_ID)[effectiveCalc.predikatAkhir]})` : ''}
                             </span>
                           ) : (
                             <span style={{ color: '#94a3b8', fontSize: '8pt' }}>—</span>

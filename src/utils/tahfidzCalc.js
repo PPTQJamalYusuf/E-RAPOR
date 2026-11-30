@@ -73,6 +73,14 @@ export const PREDIKAT_LABEL_ID = {
   'راسب': 'Mengulang'
 };
 
+export const PREDIKAT_TAHSIN_LABEL_ID = {
+  'ممتاز': 'Istimewa',
+  'جيّد جدا': 'Baik Sekali',
+  'جيّد': 'Baik',
+  'مقبول': 'Cukup',
+  'راسب': 'Tidak Lulus'
+};
+
 export const JUZ_MATERI = {
   1: "Al-Fatihah s/d Al-Baqarah:141",
   2: "Al-Baqarah:142 s/d Al-Baqarah:252",
@@ -166,6 +174,26 @@ export const KRITERIA_TAHSIN = [
 ];
 
 /**
+ * Predikat khusus Program Tahsin (KKM 60):
+ * 90–100: ممتاز (Istimewa)
+ * 80–89 : جيّد جدا (Baik Sekali)
+ * 70–79 : جيّد (Baik)
+ * 60–69 : مقبول (Cukup)
+ * <60   : راسب (Tidak Lulus)
+ */
+export function getPredikatTahsin(nilai) {
+  if (nilai === null || nilai === undefined || nilai === '') return '';
+  const num = Number(nilai);
+  if (isNaN(num)) return '';
+  const rounded = Math.round(num);
+  if (rounded >= 90) return 'ممتاز';
+  if (rounded >= 80) return 'جيّد جدا';
+  if (rounded >= 70) return 'جيّد';
+  if (rounded >= 60) return 'مقبول';
+  return 'راسب';
+}
+
+/**
  * Hitung kalkulasi nilai Tahsin (Total, Rata-rata, Predikat Akhir, & Predikat per Aspek)
  */
 export function hitungRaporTahsin(nilaiTahsin = {}) {
@@ -182,14 +210,14 @@ export function hitungRaporTahsin(nilaiTahsin = {}) {
         count += 1;
         details[k.id] = {
           nilai: num,
-          predikat: getPredikat(num)
+          predikat: getPredikatTahsin(num)
         };
       }
     }
   });
 
   const rataRata = count > 0 ? Number((total / count).toFixed(2)) : 0;
-  const predikatAkhir = count > 0 ? getPredikat(Math.round(rataRata)) : '-';
+  const predikatAkhir = count > 0 ? getPredikatTahsin(Math.round(rataRata)) : '-';
 
   return {
     total,
@@ -250,15 +278,17 @@ export function hitungRanking(santriList) {
   });
 }
 
+const DOA_PENUTUP_RAPOR = "بارك الله فيك، ونفعك بالقرآن، وجعلك من أهله وخاصته.";
+
 /**
  * Template Catatan Evaluasi Otomatis Resmi Rapor Tahfidz Al-Qur'an
  */
 export const CATATAN_OTOMATIS_TAHFIDZ = {
-  'ممتاز': "Alhamdulillah, Ananda menunjukkan hafalan yang lancar, kuat dan bacaan baik. Pertahankan kualitas hafalan serta tingkatkan murojaah agar semakin mutqin. Semoga Al-Qur'an menjadi cahaya hati dan pedoman hidup Ananda.\nبَارَكَ اللهُ فِيكِ، وَنَفَعَكِ بِالْقُرْآنِ، وَجَعَلَكِ مِنْ أَهْلِهِ وَخَاصَّتِهِ.",
-  'جيّد جدا': "Alhamdulillah, Ananda menunjukkan perkembangan hafalan yang baik. Tingkatkan ketelitian, kelancaran dan ketepatan bacaan dengan memperbanyak murojaah. Semoga Allah memberkahi dan memudahkan Ananda menjaga Kalam-Nya.\nبَارَكَ اللهُ فِيكِ، وَنَفَعَكِ بِالْقُرْآنِ، وَجَعَلَكِ مِنْ أَهْلِهِ وَخَاصَّتِهِ.",
-  'جيّد': "Ananda telah menunjukkan usaha hafalan yang baik. Namun kelancaran dan kekuatan perlu ditingkatkan. Rajinlah murojaah dan perbaiki bacaan yang keliru. Semoga Allah memberi kekuatan dan istiqamah menghafal Al-Qur'an.\nبَارَكَ اللهُ فِيكِ، وَنَفَعَكِ بِالْقُرْآنِ، وَجَعَلَكِ مِنْ أَهْلِهِ وَخَاصَّتِهِ.",
-  'مقبول': "Ananda telah mencapai standar ketuntasan, namun kesungguhan dan kualitas perlu ditingkatkan. Biasakan murojaah rutin dan perbaiki bacaan yang belum tepat. Semoga Allah memberi kemudahan dan semangat menjaga hafalan.\nبَارَكَ اللهُ فِيكِ، وَنَفَعَكِ بِالْقُرْآنِ، وَجَعَلَكِ مِنْ أَهْلِهِ وَخَاصَّتِهِ.",
-  'راسب': "Ananda perlu meningkatkan kesungguhan dan ketekunan menghafal. Perbanyak murojaah, benahi hafalan bersama ustadzah. Jangan berkecil hati, jadikan motivasi. Semoga Allah beri kemudahan dan kekuatan bersama Al-Qur'an.\nبَارَكَ اللهُ فِيكِ، وَنَفَعَكِ بِالْقُرْآنِ، وَجَعَلَكِ مِنْ أَهْلِهِ وَخَاصَّتِهِ."
+  'ممتاز': `Alhamdulillah, Ananda menunjukkan hafalan yang lancar, kuat dan bacaan baik. Pertahankan kualitas hafalan serta tingkatkan murojaah agar semakin mutqin. Semoga Al-Qur'an menjadi cahaya hati dan pedoman hidup Ananda.\n${DOA_PENUTUP_RAPOR}`,
+  'جيّد جدا': `Alhamdulillah, Ananda menunjukkan perkembangan hafalan yang baik. Tingkatkan ketelitian, kelancaran dan ketepatan bacaan dengan memperbanyak murojaah. Semoga Allah memberkahi dan memudahkan Ananda menjaga Kalam-Nya.\n${DOA_PENUTUP_RAPOR}`,
+  'جيّد': `Ananda telah menunjukkan usaha hafalan yang baik. Namun kelancaran dan kekuatan perlu ditingkatkan. Rajinlah murojaah dan perbaiki bacaan yang keliru. Semoga Allah memberi kekuatan dan istiqamah menghafal Al-Qur'an.\n${DOA_PENUTUP_RAPOR}`,
+  'مقبول': `Ananda telah mencapai standar ketuntasan, namun kesungguhan dan kualitas perlu ditingkatkan. Biasakan murojaah rutin dan perbaiki bacaan yang belum tepat. Semoga Allah memberi kemudahan dan semangat menjaga hafalan.\n${DOA_PENUTUP_RAPOR}`,
+  'راسب': `Ananda perlu meningkatkan kesungguhan dan ketekunan menghafal. Perbanyak murojaah, benahi hafalan bersama ustadzah. Jangan berkecil hati, jadikan motivasi. Semoga Allah beri kemudahan dan kekuatan bersama Al-Qur'an.\n${DOA_PENUTUP_RAPOR}`
 };
 
 // Aliases tanpa tasydid/shaddah
@@ -269,11 +299,11 @@ CATATAN_OTOMATIS_TAHFIDZ['جيد'] = CATATAN_OTOMATIS_TAHFIDZ['جيّد'];
  * Template Catatan Evaluasi Otomatis Resmi Rapor Tahsin Al-Qur'an
  */
 export const CATATAN_OTOMATIS_TAHSIN = {
-  'ممتاز': "Alhamdulillah, Ananda menunjukkan bacaan Al-Qur'an yang sangat baik, tartil, fasih, serta penguasaan makharijul huruf dan tajwid yang tepat. Pertahankan kelancaran dan adab tilawah. Semoga Al-Qur'an menjadi cahaya hati dan pedoman hidup Ananda.\nبَارَكَ اللهُ فِيكِ، وَنَفَعَكِ بِالْقُرْآنِ، وَجَعَلَكِ مِنْ أَهْلِهِ وَخَاصَّتِهِ.",
-  'جيّد جدا': "Alhamdulillah, Ananda menunjukkan perkembangan bacaan tahsin yang baik. Tingkatkan ketelitian pada hukum tajwid dan kelancaran makhraj huruf dengan memperbanyak latihan tilawah. Semoga Allah memberkahi dan memudahkan Ananda menjaga Kalam-Nya.\nبَارَكَ اللهُ فِيكِ، وَنَفَعَكِ بِالْقُرْآنِ، وَجَعَلَكِ مِنْ أَهْلِهِ وَخَاصَّتِهِ.",
-  'جيّد': "Ananda telah menunjukkan usaha perbaikan bacaan yang baik. Namun ketepatan makharijul huruf dan hukum tajwid perlu ditingkatkan. Rajinlah berlatih talaqqi dan perbaiki bacaan yang keliru. Semoga Allah memberi kekuatan dan istiqamah bersama Al-Qur'an.\nبَارَكَ اللهُ فِيكِ، وَنَفَعَكِ بِالْقُرْآنِ، وَجَعَلَكِ مِنْ أَهْلِهِ وَخَاصَّتِهِ.",
-  'مقبول': "Ananda telah mencapai standar ketuntasan tahsin, namun kefasihan makhraj dan ketepatan hukum mad serta harakat perlu ditingkatkan. Biasakan tilawah rutin dan terus menyimak ustadzah. Semoga Allah memberi kemudahan dan semangat memperbagus bacaan Al-Qur'an.\nبَارَكَ اللهُ فِيكِ، وَنَفَعَكِ بِالْقُرْآنِ، وَجَعَلَكِ مِنْ أَهْلِهِ وَخَاصَّتِهِ.",
-  'راسب': "Ananda perlu meningkatkan kesungguhan dan ketekunan dalam memperbaiki bacaan Al-Qur'an. Perbanyak latihan dasar makhraj dan harakat bersama ustadzah. Jangan berkecil hati, jadikan motivasi. Semoga Allah beri kemudahan dan kekuatan bersama Al-Qur'an.\nبَارَكَ اللهُ فِيكِ، وَنَفَعَكِ بِالْقُرْآنِ، وَجَعَلَكِ مِنْ أَهْلِهِ وَخَاصَّتِهِ."
+  'ممتاز': `Alhamdulillah, Ananda menunjukkan bacaan Al-Qur'an yang sangat baik, tartil, fasih, serta penguasaan makharijul huruf dan tajwid yang tepat. Pertahankan kelancaran dan adab tilawah. Semoga Al-Qur'an menjadi cahaya hati dan pedoman hidup Ananda.\n${DOA_PENUTUP_RAPOR}`,
+  'جيّد جدا': `Alhamdulillah, Ananda menunjukkan perkembangan bacaan tahsin yang baik. Tingkatkan ketelitian pada hukum tajwid dan kelancaran makhraj huruf dengan memperbanyak latihan tilawah. Semoga Allah memberkahi dan memudahkan Ananda menjaga Kalam-Nya.\n${DOA_PENUTUP_RAPOR}`,
+  'جيّد': `Ananda telah menunjukkan usaha perbaikan bacaan yang baik. Namun ketepatan makharijul huruf dan hukum tajwid perlu ditingkatkan. Rajinlah berlatih talaqqi dan perbaiki bacaan yang keliru. Semoga Allah memberi kekuatan dan istiqamah bersama Al-Qur'an.\n${DOA_PENUTUP_RAPOR}`,
+  'مقبول': `Ananda telah mencapai standar ketuntasan tahsin, namun kefasihan makhraj dan ketepatan hukum mad serta harakat perlu ditingkatkan. Biasakan tilawah rutin dan terus menyimak ustadzah. Semoga Allah memberi kemudahan dan semangat memperbagus bacaan Al-Qur'an.\n${DOA_PENUTUP_RAPOR}`,
+  'راسب': `Ananda perlu meningkatkan kesungguhan dan ketekunan dalam memperbaiki bacaan Al-Qur'an. Perbanyak latihan dasar makhraj dan harakat bersama ustadzah. Jangan berkecil hati, jadikan motivasi. Semoga Allah beri kemudahan dan kekuatan bersama Al-Qur'an.\n${DOA_PENUTUP_RAPOR}`
 };
 
 // Aliases tanpa tasydid/shaddah
