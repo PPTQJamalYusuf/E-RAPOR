@@ -3487,7 +3487,7 @@ body {
     font-size: 1.35rem;
   }
 
-  /* Print modal di tablet */
+  /* Print modal di tablet & mobile */
   .print-modal-container {
     width: 100vw !important;
     max-width: 100vw !important;
@@ -3495,6 +3495,21 @@ body {
     max-height: 100vh !important;
     border-radius: 0 !important;
     margin: 0 !important;
+  }
+
+  .print-modal-header {
+    position: relative !important;
+  }
+
+  .print-modal-header:not(.print-kelas-header) .print-modal-title-box {
+    padding-right: 44px !important;
+    width: 100% !important;
+  }
+
+  .print-modal-header:not(.print-kelas-header) .btn-modal-close-corner {
+    position: absolute !important;
+    top: 0.65rem !important;
+    right: 0.75rem !important;
   }
 
   .print-modal-body {

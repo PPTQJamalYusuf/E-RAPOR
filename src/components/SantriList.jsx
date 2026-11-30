@@ -412,20 +412,9 @@ export default function SantriList({ santriList, onSelectInput, onSelectPrint, o
                       </div>
                     </div>
                   </div>
-                  <span
-                    className="predikat-pill arabic"
-                    style={{
-                      background: colorInfo.bg,
-                      color: colorInfo.text,
-                      border: `1px solid ${colorInfo.border}`,
-                      flexShrink: 0
-                    }}
-                  >
-                    {effectiveCalc.count > 0 ? effectiveCalc.predikatAkhir : '-'}
-                  </span>
                 </div>
 
-                <div className="mobile-card-stats-grid" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
+                <div className="mobile-card-stats-grid">
                   <div className="mobile-stat-col">
                     <div className="mobile-stat-label">{isTahsin ? 'Program / Hafalan' : 'Hafalan Diuji'}</div>
                     <div className="mobile-stat-value" style={{ color: isTahsin ? '#047857' : undefined }}>
@@ -446,6 +435,27 @@ export default function SantriList({ santriList, onSelectInput, onSelectPrint, o
                     <div className="mobile-stat-label">Rata-rata</div>
                     <div className="mobile-stat-value" style={{ color: effectiveCalc.count > 0 ? '#15803d' : '#94a3b8' }}>
                       {effectiveCalc.count > 0 ? effectiveCalc.rataRata : '—'}
+                    </div>
+                  </div>
+                  <div className="mobile-stat-col">
+                    <div className="mobile-stat-label">Predikat</div>
+                    <div className="mobile-stat-value">
+                      {effectiveCalc.count > 0 ? (
+                        <span
+                          className="predikat-pill arabic"
+                          style={{
+                            background: colorInfo.bg,
+                            color: colorInfo.text,
+                            border: `1px solid ${colorInfo.border}`,
+                            padding: '1px 8px',
+                            fontSize: '0.88rem'
+                          }}
+                        >
+                          {effectiveCalc.predikatAkhir}
+                        </span>
+                      ) : (
+                        <span style={{ color: '#94a3b8' }}>—</span>
+                      )}
                     </div>
                   </div>
                 </div>
