@@ -238,8 +238,8 @@ export default function DiniyahRaporA4Sheet({
         </div>
         <div className="legenda-items">
           <span className="legenda-chip">90–100: <strong className="arabic">ممتاز</strong> (Sangat Baik)</span>
-          <span className="legenda-chip">80–89: <strong className="arabic">جيّد جدا</strong> (Baik Sekali)</span>
-          <span className="legenda-chip">70–79: <strong className="arabic">جيّد</strong> (Baik)</span>
+          <span className="legenda-chip">80–89: <strong className="arabic">جيد جدا</strong> (Baik Sekali)</span>
+          <span className="legenda-chip">70–79: <strong className="arabic">جيد</strong> (Baik)</span>
           <span className="legenda-chip">60–69: <strong className="arabic">مقبول</strong> (Cukup)</span>
           <span className="legenda-chip">&lt;60: <strong className="arabic">راسب</strong> (Mengulang)</span>
         </div>

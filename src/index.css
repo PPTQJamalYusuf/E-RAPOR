@@ -2318,11 +2318,12 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 6px;
   background-color: #f0fdf4;
   border: 1px solid #2d6a4f;
   border-radius: 4px;
-  padding: 3px 8px;
-  font-size: 8pt;
+  padding: 2px 6px;
+  font-size: 7.2pt;
   color: #166534;
   margin-bottom: 6px;
 }
@@ -2331,23 +2332,24 @@ body {
   font-weight: bold;
   color: #1b4332;
   white-space: nowrap;
+  font-size: 7.2pt;
 }
 
 .legenda-items {
   display: flex;
-  gap: 8px;
+  gap: 5px;
   flex-wrap: wrap;
   justify-content: flex-end;
 }
 
 .legenda-chip {
   white-space: nowrap;
-  font-size: 7.8pt;
+  font-size: 7pt;
 }
 
 .legenda-chip strong.arabic {
   font-family: 'Amiri', serif;
-  font-size: 9pt;
+  font-size: 8.3pt;
   margin-left: 2px;
 }
 
@@ -2652,7 +2654,7 @@ body {
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
-    min-height: 275mm !important;
+    min-height: 266mm !important;
     height: auto !important;
     max-height: 280mm !important;
     padding: 0 !important;
@@ -2846,9 +2848,9 @@ body {
     height: 100px !important;
   }
 
-  /* Khusus Tahfidz 30 Juz saat cetak: 64px proporsional dan seimbang */
+  /* Khusus Tahfidz 30 Juz saat cetak: 58px aman dari luber halaman 2 di HP/tablet */
   .rapor-a4-formal:not(.rapor-tahsin-sheet):not(.rapor-diniyah-sheet) .sig-space-formal {
-    height: 64px !important;
+    height: 58px !important;
   }
 
   /* Khusus Lembar Diniyah Cetak Fisik: Spasi TTD 75px */
@@ -2912,7 +2914,7 @@ body {
     break-after: page !important;
     display: block !important;
     width: 100% !important;
-    min-height: 275mm !important;
+    min-height: 266mm !important;
     height: auto !important;
     max-height: 280mm !important;
     margin: 0 !important;

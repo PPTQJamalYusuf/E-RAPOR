@@ -1,11 +1,11 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { X, Printer, Users, BookOpen, Award, CheckCircle2, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
-import { 
-  getPredikat, 
-  hitungRapor, 
+import {
+  getPredikat,
+  hitungRapor,
   hitungRaporTahsin,
-  hitungRanking, 
-  KELAS_BILINGUAL, 
+  hitungRanking,
+  KELAS_BILINGUAL,
   formatNamaKelas,
   SEMESTER_BILINGUAL,
   PREDIKAT_LABEL_ID,
@@ -50,10 +50,10 @@ export default function PrintKelasModal({ santriList, initialKelas, currentPerio
     return Array.from(set);
   }, [santriList]);
 
-  const validInitialKelas = kelasList.includes(initialKelas) 
-    ? initialKelas 
+  const validInitialKelas = kelasList.includes(initialKelas)
+    ? initialKelas
     : (kelasList[0] || 'الأول');
-  
+
   const [selectedKelas, setSelectedKelas] = useState(validInitialKelas);
   const [printMode, setPrintMode] = useState('batch'); // 'batch' (seluruh rapor) atau 'leger' (rekap nilai)
   const [zoom, setZoom] = useState(calculateFitZoom);
@@ -393,8 +393,8 @@ export default function PrintKelasModal({ santriList, initialKelas, currentPerio
             </div>
             <div className="legenda-items">
               <span className="legenda-chip">90–100: <strong className="arabic">ممتاز</strong> (Istimewa)</span>
-              <span className="legenda-chip">80–89: <strong className="arabic">جيّد جدا</strong> (Baik Sekali)</span>
-              <span className="legenda-chip">70–79: <strong className="arabic">جيّد</strong> (Baik)</span>
+              <span className="legenda-chip">80–89: <strong className="arabic">جيد جدا</strong> (Baik Sekali)</span>
+              <span className="legenda-chip">70–79: <strong className="arabic">جيد</strong> (Baik)</span>
               <span className="legenda-chip">60–69: <strong className="arabic">مقبول</strong> (Cukup)</span>
               <span className="legenda-chip">&lt;60: <strong className="arabic">راسب</strong> (Tidak Lulus)</span>
             </div>
@@ -502,10 +502,10 @@ export default function PrintKelasModal({ santriList, initialKelas, currentPerio
             </div>
 
             {/* Tombol X Merah Background Putih di Ujung Kanan Atas */}
-            <button 
-              type="button" 
-              className="btn-modal-close-corner" 
-              onClick={onClose} 
+            <button
+              type="button"
+              className="btn-modal-close-corner"
+              onClick={onClose}
               title="Tutup"
               aria-label="Tutup Modal"
             >
@@ -537,27 +537,27 @@ export default function PrintKelasModal({ santriList, initialKelas, currentPerio
 
             {/* Zoom / Scale Controls */}
             <div className="print-zoom-controls">
-              <button 
-                type="button" 
-                className="btn-zoom" 
-                onClick={() => setZoom(prev => Math.max(0.35, +(prev - 0.05).toFixed(2)))} 
+              <button
+                type="button"
+                className="btn-zoom"
+                onClick={() => setZoom(prev => Math.max(0.35, +(prev - 0.05).toFixed(2)))}
                 title="Perkecil Ukuran Lembar"
               >
                 <ZoomOut size={14} />
               </button>
               <span className="zoom-label">{Math.round(zoom * 100)}%</span>
-              <button 
-                type="button" 
-                className="btn-zoom" 
-                onClick={() => setZoom(prev => Math.min(1.5, +(prev + 0.05).toFixed(2)))} 
+              <button
+                type="button"
+                className="btn-zoom"
+                onClick={() => setZoom(prev => Math.min(1.5, +(prev + 0.05).toFixed(2)))}
                 title="Perbesar Ukuran Lembar"
               >
                 <ZoomIn size={14} />
               </button>
-              <button 
-                type="button" 
-                className="btn-zoom-reset" 
-                onClick={() => setZoom(calculateFitZoom())} 
+              <button
+                type="button"
+                className="btn-zoom-reset"
+                onClick={() => setZoom(calculateFitZoom())}
                 title="Sesuaikan Pas Layar (Fit to Screen)"
               >
                 <RotateCcw size={12} />
@@ -599,457 +599,457 @@ export default function PrintKelasModal({ santriList, initialKelas, currentPerio
 
         {/* Isi Modal Cetak */}
         <div className="modal-body print-modal-body">
-          <div 
+          <div
             className="print-paper-wrapper"
-            style={{ 
+            style={{
               zoom: zoom,
               transformOrigin: 'top center',
               transition: 'all 0.15s ease-out'
             }}
           >
-          {santriKelas.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '3rem', color: '#64748b', background: '#fff', borderRadius: '12px' }}>
-              Belum ada data santriwati yang terdaftar di kelas <strong>{selectedKelas}</strong>.
-            </div>
-          ) : printMode === 'batch' ? (
-            /* MODE 1: BATCH PRINT SELURUH RAPOR SANTRI DALAM KELAS (1 SANTRI 1 HALAMAN A4) */
-            <div className="batch-rapor-container">
-              {santriKelas.map((santri, sIdx) => {
-                if (santri.is_tahsin) {
-                  return renderBatchTahsinSheet(santri, sIdx);
-                }
+            {santriKelas.length === 0 ? (
+              <div style={{ textAlign: 'center', padding: '3rem', color: '#64748b', background: '#fff', borderRadius: '12px' }}>
+                Belum ada data santriwati yang terdaftar di kelas <strong>{selectedKelas}</strong>.
+              </div>
+            ) : printMode === 'batch' ? (
+              /* MODE 1: BATCH PRINT SELURUH RAPOR SANTRI DALAM KELAS (1 SANTRI 1 HALAMAN A4) */
+              <div className="batch-rapor-container">
+                {santriKelas.map((santri, sIdx) => {
+                  if (santri.is_tahsin) {
+                    return renderBatchTahsinSheet(santri, sIdx);
+                  }
 
-                const calc = santri.calc || hitungRapor(santri.nilaiJuz || {});
-                const ranking = santri.ranking;
+                  const calc = santri.calc || hitungRapor(santri.nilaiJuz || {});
+                  const ranking = santri.ranking;
 
-                return (
-                  <div key={santri.id} className="batch-rapor-page">
-                    <div className="rapor-a4-formal">
-                      {/* Watermark Resmi Logo Pondok (Center Lembar Rapor) */}
-                      <div className="watermark-bg" aria-hidden="true">
-                        <img src="/logo.png" alt="" className="watermark-img" />
-                      </div>
-
-                      {/* 1. KOP PONDOK RESMI */}
-                      <div className="letterhead-wrapper">
-                        <img
-                          src="/kop-pondok.png"
-                          alt="Pusat Tahfidzul Qur'an Jamal Al-Haddad Tulang Bawang"
-                          className="letterhead-img"
-                        />
-                      </div>
-
-                      {/* SPASI 1: Setelah kop */}
-                      <div className="spacer-header-top"></div>
-
-                      {/* 2. JUDUL DOKUMEN */}
-                      <div className="doc-header-formal">
-                        <div className="arabic title-ar">كَشْفُ دَرَجَاتِ تَحْفِيْظِ الْقُرْآنِ الْكَرِيْمِ</div>
-                        <h1 className="doc-title-formal title-rapor-tahfidz">Rapor Tahfidz</h1>
-                      </div>
-
-                      {/* SPASI 2 */}
-                      <div className="spacer-header-bottom"></div>
-
-                      {/* 3. DATA SANTRI */}
-                      <table className="student-info-formal-lg">
-                        <tbody>
-                          <tr>
-                            <td className="info-label">
-                              Nama Santri <span className="ar-label-inline">الإسم</span>
-                            </td>
-                            <td className="info-colon">:</td>
-                            <td className="info-val bold">{santri.nama}</td>
-
-                            <td className="info-label">
-                              Kelas <span className="ar-label-inline">المستوى</span>
-                            </td>
-                            <td className="info-colon">:</td>
-                            <td className="info-val bold">
-                              {KELAS_BILINGUAL[santri.kelas] || santri.kelas}
-                            </td>
-                          </tr>
-                          <tr>
-                            <td className="info-label">
-                              Nomor Induk <span className="ar-label-inline">رقم القيد</span>
-                            </td>
-                            <td className="info-colon">:</td>
-                            <td className="info-val">{santri.nis || santri.id}</td>
-
-                            <td className="info-label">
-                              Semester <span className="ar-label-inline">الفصل</span>
-                            </td>
-                            <td className="info-colon">:</td>
-                            <td className="info-val">
-                              {SEMESTER_BILINGUAL[selectedSemester] || selectedSemester || 'Ganjil (الأول)'}
-                            </td>
-                          </tr>
-                          <tr>
-                            <td className="info-label">
-                              Tahun Pelajaran <span className="ar-label-inline">العام</span>
-                            </td>
-                            <td className="info-colon">:</td>
-                            <td className="info-val">{tahunPelajaran}</td>
-
-                            <td className="info-label">
-                              Jumlah Hafalan <span className="ar-label-inline">عدد الحفظ</span>
-                            </td>
-                            <td className="info-colon">:</td>
-                            <td className="info-val bold">
-                              {formatJumlahHafalan(santri.jumlahHafalan, calc.count)}
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
-
-                      {/* 4. TABEL 2 KOLOM VERTIKAL: JUZ 1-15 & 16-30 */}
-                      <div className="section-title-formal">
-                        <span>A. Capaian Hafalan Al-Qur'an 30 Juz</span>
-                      </div>
-
-                      <div className="tabel-split-vertical-wrapper">
-                        <div className="tabel-split-col">
-                          {renderSplitVerticalTable(santri, 1, 15)}
+                  return (
+                    <div key={santri.id} className="batch-rapor-page">
+                      <div className="rapor-a4-formal">
+                        {/* Watermark Resmi Logo Pondok (Center Lembar Rapor) */}
+                        <div className="watermark-bg" aria-hidden="true">
+                          <img src="/logo.png" alt="" className="watermark-img" />
                         </div>
-                        <div className="tabel-split-col">
-                          {renderSplitVerticalTable(santri, 16, 30)}
+
+                        {/* 1. KOP PONDOK RESMI */}
+                        <div className="letterhead-wrapper">
+                          <img
+                            src="/kop-pondok.png"
+                            alt="Pusat Tahfidzul Qur'an Jamal Al-Haddad Tulang Bawang"
+                            className="letterhead-img"
+                          />
                         </div>
-                      </div>
 
-                      {/* 5. RINGKASAN HASIL BELAJAR & PERINGKAT */}
-                      <div className="section-title-formal" style={{ marginTop: '2px' }}>
-                        <span>B. Ringkasan Hasil Belajar & Peringkat</span>
-                      </div>
+                        {/* SPASI 1: Setelah kop */}
+                        <div className="spacer-header-top"></div>
 
-                      <div className="summary-cards-4col">
-                        <div className="summary-card-item">
-                          <div className="summary-card-label">
-                            <span>Total Nilai</span>
+                        {/* 2. JUDUL DOKUMEN */}
+                        <div className="doc-header-formal">
+                          <div className="arabic title-ar">كَشْفُ دَرَجَاتِ تَحْفِيْظِ الْقُرْآنِ الْكَرِيْمِ</div>
+                          <h1 className="doc-title-formal title-rapor-tahfidz">Rapor Tahfidz</h1>
+                        </div>
+
+                        {/* SPASI 2 */}
+                        <div className="spacer-header-bottom"></div>
+
+                        {/* 3. DATA SANTRI */}
+                        <table className="student-info-formal-lg">
+                          <tbody>
+                            <tr>
+                              <td className="info-label">
+                                Nama Santri <span className="ar-label-inline">الإسم</span>
+                              </td>
+                              <td className="info-colon">:</td>
+                              <td className="info-val bold">{santri.nama}</td>
+
+                              <td className="info-label">
+                                Kelas <span className="ar-label-inline">المستوى</span>
+                              </td>
+                              <td className="info-colon">:</td>
+                              <td className="info-val bold">
+                                {KELAS_BILINGUAL[santri.kelas] || santri.kelas}
+                              </td>
+                            </tr>
+                            <tr>
+                              <td className="info-label">
+                                Nomor Induk <span className="ar-label-inline">رقم القيد</span>
+                              </td>
+                              <td className="info-colon">:</td>
+                              <td className="info-val">{santri.nis || santri.id}</td>
+
+                              <td className="info-label">
+                                Semester <span className="ar-label-inline">الفصل</span>
+                              </td>
+                              <td className="info-colon">:</td>
+                              <td className="info-val">
+                                {SEMESTER_BILINGUAL[selectedSemester] || selectedSemester || 'Ganjil (الأول)'}
+                              </td>
+                            </tr>
+                            <tr>
+                              <td className="info-label">
+                                Tahun Pelajaran <span className="ar-label-inline">العام</span>
+                              </td>
+                              <td className="info-colon">:</td>
+                              <td className="info-val">{tahunPelajaran}</td>
+
+                              <td className="info-label">
+                                Jumlah Hafalan <span className="ar-label-inline">عدد الحفظ</span>
+                              </td>
+                              <td className="info-colon">:</td>
+                              <td className="info-val bold">
+                                {formatJumlahHafalan(santri.jumlahHafalan, calc.count)}
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+
+                        {/* 4. TABEL 2 KOLOM VERTIKAL: JUZ 1-15 & 16-30 */}
+                        <div className="section-title-formal">
+                          <span>A. Capaian Hafalan Al-Qur'an 30 Juz</span>
+                        </div>
+
+                        <div className="tabel-split-vertical-wrapper">
+                          <div className="tabel-split-col">
+                            {renderSplitVerticalTable(santri, 1, 15)}
                           </div>
-                          <div className="summary-card-val" style={{ color: '#000000' }}>{calc.total}</div>
-                        </div>
-
-                        <div className="summary-card-item">
-                          <div className="summary-card-label">
-                            <span>Nilai Rata-rata</span>
-                          </div>
-                          <div className="summary-card-val" style={{ color: '#000000', fontWeight: 800 }}>
-                            {calc.count > 0 ? calc.rataRata : '—'}
+                          <div className="tabel-split-col">
+                            {renderSplitVerticalTable(santri, 16, 30)}
                           </div>
                         </div>
 
-                        <div className="summary-card-item">
-                          <div className="summary-card-label">
-                            <span>Predikat Akhir</span>
+                        {/* 5. RINGKASAN HASIL BELAJAR & PERINGKAT */}
+                        <div className="section-title-formal" style={{ marginTop: '2px' }}>
+                          <span>B. Ringkasan Hasil Belajar & Peringkat</span>
+                        </div>
+
+                        <div className="summary-cards-4col">
+                          <div className="summary-card-item">
+                            <div className="summary-card-label">
+                              <span>Total Nilai</span>
+                            </div>
+                            <div className="summary-card-val" style={{ color: '#000000' }}>{calc.total}</div>
                           </div>
-                          <div className="summary-card-val" style={{ color: '#000000', fontSize: '11pt', fontWeight: 800 }}>
-                            {calc.count > 0 ? (
-                              <span>
-                                <span className="arabic" style={{ fontSize: '12pt', fontWeight: 'bold', color: '#000000' }}>
-                                  {calc.predikatAkhir}
+
+                          <div className="summary-card-item">
+                            <div className="summary-card-label">
+                              <span>Nilai Rata-rata</span>
+                            </div>
+                            <div className="summary-card-val" style={{ color: '#000000', fontWeight: 800 }}>
+                              {calc.count > 0 ? calc.rataRata : '—'}
+                            </div>
+                          </div>
+
+                          <div className="summary-card-item">
+                            <div className="summary-card-label">
+                              <span>Predikat Akhir</span>
+                            </div>
+                            <div className="summary-card-val" style={{ color: '#000000', fontSize: '11pt', fontWeight: 800 }}>
+                              {calc.count > 0 ? (
+                                <span>
+                                  <span className="arabic" style={{ fontSize: '12pt', fontWeight: 'bold', color: '#000000' }}>
+                                    {calc.predikatAkhir}
+                                  </span>
+                                  {' '}
+                                  <span style={{ fontSize: '8.5pt', fontWeight: 600, color: '#000000', fontFamily: 'Calibri, sans-serif' }}>
+                                    ({PREDIKAT_LABEL_ID[calc.predikatAkhir] || calc.predikatAkhir})
+                                  </span>
                                 </span>
-                                {' '}
-                                <span style={{ fontSize: '8.5pt', fontWeight: 600, color: '#000000', fontFamily: 'Calibri, sans-serif' }}>
-                                  ({PREDIKAT_LABEL_ID[calc.predikatAkhir] || calc.predikatAkhir})
-                                </span>
-                              </span>
-                            ) : '—'}
+                              ) : '—'}
+                            </div>
                           </div>
-                        </div>
 
-                        <div className="summary-card-item">
-                          <div className="summary-card-label">
-                            <span>Peringkat</span>
-                          </div>
-                          <div className="summary-card-val" style={{ color: '#000000', fontWeight: 800 }}>
-                            &nbsp;
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* 6. LEGENDA KRITERIA KELULUSAN */}
-                      <div className="legenda-kriteria-horizontal">
-                        <div className="legenda-title">
-                          <span>Kriteria Kelulusan <span className="arabic">(معيار التقدير)</span>:</span>
-                        </div>
-                        <div className="legenda-items">
-                          <span className="legenda-chip">95–100: <strong className="arabic">ممتاز</strong> (Sangat Baik)</span>
-                          <span className="legenda-chip">90–94: <strong className="arabic">جيّد جدا</strong> (Baik Sekali)</span>
-                          <span className="legenda-chip">85–89: <strong className="arabic">جيّد</strong> (Baik)</span>
-                          <span className="legenda-chip">80–84: <strong className="arabic">مقبول</strong> (Cukup)</span>
-                          <span className="legenda-chip">&lt;80: <strong className="arabic">راسب</strong> (Mengulang)</span>
-                        </div>
-                      </div>
-
-                      {/* 7. CATATAN */}
-                      <div className="catatan-box-formal">
-                        <div className="catatan-title-formal">
-                          <span>C. Catatan</span>
-                        </div>
-                        <div className="catatan-content-formal" style={{ fontSize: '9.2pt', lineHeight: 1.35, minHeight: '20px', color: '#000000' }}>
-                          {(() => {
-                            const { text, doa } = parseCatatan(getCatatanTahfidz(calc.predikatAkhir, santri.catatan));
-                            if (!text && !doa) return null;
-                            return (
-                              <>
-                                {text && <div className="catatan-text-id">{text}</div>}
-                                {doa && (
-                                  <div
-                                    className="catatan-doa-ar"
-                                    dir="rtl"
-                                    style={{
-                                      textAlign: 'right',
-                                      textAlignLast: 'right',
-                                      direction: 'rtl',
-                                      display: 'block',
-                                      width: '100%',
-                                      fontFamily: "'Amiri', serif"
-                                    }}
-                                  >
-                                    {doa}
-                                  </div>
-                                )}
-                              </>
-                            );
-                          })()}
-                        </div>
-                        {!getCatatanTahfidz(calc.predikatAkhir, santri.catatan) && <div className="catatan-dotted-line"></div>}
-                      </div>
-
-                      {/* SPASI 4 */}
-                      <div className="spacer-3" style={{ height: '8px' }}></div>
-
-                      {/* 8. TANDA TANGAN RESMI */}
-                      <div className="signature-container-formal">
-                        <div className="signature-col-formal">
-                          <div className="sig-role-formal">
-                            Mengetahui, <span className="arabic">(معرفة)</span>
-                          </div>
-                          <div className="sig-role-formal bold">
-                            Orang Tua / Wali Santri <span className="arabic">(ولي الطالبة)</span>
-                          </div>
-                          <div className="sig-space-formal"></div>
-                          <div className="sig-name-box">
-                            <div className="sig-name-ar-spacer">&nbsp;</div>
-                            <div className="sig-line-formal">
-                              ( <span className="sig-solid-line"></span> )
+                          <div className="summary-card-item">
+                            <div className="summary-card-label">
+                              <span>Peringkat</span>
+                            </div>
+                            <div className="summary-card-val" style={{ color: '#000000', fontWeight: 800 }}>
+                              &nbsp;
                             </div>
                           </div>
                         </div>
 
-                        <div className="signature-col-formal">
-                          <div className="sig-date-formal">
-                            Tulang Bawang, {formattedDate}
+                        {/* 6. LEGENDA KRITERIA KELULUSAN */}
+                        <div className="legenda-kriteria-horizontal">
+                          <div className="legenda-title">
+                            <span>Kriteria Kelulusan <span className="arabic">(معيار التقدير)</span>:</span>
                           </div>
-                          <div className="sig-role-formal bold">
-                            Pembina Tahfidz <span className="arabic">(رئيسة قسم التحفيظ)</span>
-                          </div>
-                          <div className="sig-space-formal"></div>
-                          <div className="sig-name-box">
-                            <div className="arabic sig-name-ar">يينى رحمواتـى</div>
-                            <div className="sig-name-latin">YENI RAHMAWATI</div>
+                          <div className="legenda-items">
+                            <span className="legenda-chip">95–100: <strong className="arabic">ممتاز</strong> (Sangat Baik)</span>
+                            <span className="legenda-chip">90–94: <strong className="arabic">جيد جدا</strong> (Baik Sekali)</span>
+                            <span className="legenda-chip">85–89: <strong className="arabic">جيد</strong> (Baik)</span>
+                            <span className="legenda-chip">80–84: <strong className="arabic">مقبول</strong> (Cukup)</span>
+                            <span className="legenda-chip">&lt;80: <strong className="arabic">راسب</strong> (Mengulang)</span>
                           </div>
                         </div>
-                      </div>
 
-                      {/* 9. FOOTER DOKUMEN RESMI */}
-                      <div className="doc-footer-formal">
-                        <span>E-Rapor Tahfidz PPTQ Jamal Yusuf Al-Haddad • Hal. {sIdx + 1} dari {santriKelas.length}</span>
+                        {/* 7. CATATAN */}
+                        <div className="catatan-box-formal">
+                          <div className="catatan-title-formal">
+                            <span>C. Catatan</span>
+                          </div>
+                          <div className="catatan-content-formal" style={{ fontSize: '9.2pt', lineHeight: 1.35, minHeight: '20px', color: '#000000' }}>
+                            {(() => {
+                              const { text, doa } = parseCatatan(getCatatanTahfidz(calc.predikatAkhir, santri.catatan));
+                              if (!text && !doa) return null;
+                              return (
+                                <>
+                                  {text && <div className="catatan-text-id">{text}</div>}
+                                  {doa && (
+                                    <div
+                                      className="catatan-doa-ar"
+                                      dir="rtl"
+                                      style={{
+                                        textAlign: 'right',
+                                        textAlignLast: 'right',
+                                        direction: 'rtl',
+                                        display: 'block',
+                                        width: '100%',
+                                        fontFamily: "'Amiri', serif"
+                                      }}
+                                    >
+                                      {doa}
+                                    </div>
+                                  )}
+                                </>
+                              );
+                            })()}
+                          </div>
+                          {!getCatatanTahfidz(calc.predikatAkhir, santri.catatan) && <div className="catatan-dotted-line"></div>}
+                        </div>
+
+                        {/* SPASI 4 */}
+                        <div className="spacer-3" style={{ height: '8px' }}></div>
+
+                        {/* 8. TANDA TANGAN RESMI */}
+                        <div className="signature-container-formal">
+                          <div className="signature-col-formal">
+                            <div className="sig-role-formal">
+                              Mengetahui, <span className="arabic">(معرفة)</span>
+                            </div>
+                            <div className="sig-role-formal bold">
+                              Orang Tua / Wali Santri <span className="arabic">(ولي الطالبة)</span>
+                            </div>
+                            <div className="sig-space-formal"></div>
+                            <div className="sig-name-box">
+                              <div className="sig-name-ar-spacer">&nbsp;</div>
+                              <div className="sig-line-formal">
+                                ( <span className="sig-solid-line"></span> )
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="signature-col-formal">
+                            <div className="sig-date-formal">
+                              Tulang Bawang, {formattedDate}
+                            </div>
+                            <div className="sig-role-formal bold">
+                              Pembina Tahfidz <span className="arabic">(رئيسة قسم التحفيظ)</span>
+                            </div>
+                            <div className="sig-space-formal"></div>
+                            <div className="sig-name-box">
+                              <div className="arabic sig-name-ar">يينى رحمواتـى</div>
+                              <div className="sig-name-latin">YENI RAHMAWATI</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* 9. FOOTER DOKUMEN RESMI */}
+                        <div className="doc-footer-formal">
+                          <span>E-Rapor Tahfidz PPTQ Jamal Yusuf Al-Haddad • Hal. {sIdx + 1} dari {santriKelas.length}</span>
+                        </div>
                       </div>
                     </div>
+                  );
+                })}
+              </div>
+            ) : (
+              /* MODE 2: REKAPITULASI LEGER NILAI & PERINGKAT 1 KELAS */
+              <div className="rekap-kelas-a4">
+                {/* Kop Pondok */}
+                <div className="letterhead-wrapper">
+                  <img
+                    src="/kop-pondok.png"
+                    alt="Pusat Tahfidzul Qur'an Jamal Al-Haddad Tulang Bawang"
+                    className="letterhead-img"
+                  />
+                </div>
+
+                <div className="spacer-header-top"></div>
+
+                {/* Judul Dokumen */}
+                <div className="doc-header-formal">
+                  <div className="arabic title-ar">كَشْفُ دَرَجَاتِ تَحْفِيْظِ الْقُرْآنِ الْكَرِيْمِ لِجَمِيْعِ الطَّالِبَاتِ</div>
+                  <h1 className="doc-title-formal title-rapor-tahfidz">
+                    Rekapitulasi Nilai & Peringkat Tahfidz Kelas {selectedKelas}
+                  </h1>
+                </div>
+
+                <div className="spacer-header-bottom"></div>
+
+                {/* Info Kelas & Periode */}
+                <table className="student-info-formal-lg" style={{ marginBottom: '10px' }}>
+                  <tbody>
+                    <tr>
+                      <td className="info-label">Kelas / Tingkat</td>
+                      <td className="info-colon">:</td>
+                      <td className="info-val bold">{KELAS_BILINGUAL[selectedKelas] || selectedKelas}</td>
+
+                      <td className="info-label">Semester</td>
+                      <td className="info-colon">:</td>
+                      <td className="info-val bold">{SEMESTER_BILINGUAL[selectedSemester] || selectedSemester}</td>
+                    </tr>
+                    <tr>
+                      <td className="info-label">Tahun Pelajaran</td>
+                      <td className="info-colon">:</td>
+                      <td className="info-val">{tahunPelajaran}</td>
+
+                      <td className="info-label">Total Santriwati</td>
+                      <td className="info-colon">:</td>
+                      <td className="info-val bold">{statsKelas.total} Orang</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                {/* Ringkasan Statistik Kelas */}
+                <div className="summary-cards-4col" style={{ marginBottom: '12px' }}>
+                  <div className="summary-card-item">
+                    <div className="summary-card-label">Santri Dinilai</div>
+                    <div className="summary-card-val" style={{ color: '#000000' }}>{statsKelas.countDinilai} / {statsKelas.total}</div>
                   </div>
-                );
-              })}
-            </div>
-          ) : (
-            /* MODE 2: REKAPITULASI LEGER NILAI & PERINGKAT 1 KELAS */
-            <div className="rekap-kelas-a4">
-              {/* Kop Pondok */}
-              <div className="letterhead-wrapper">
-                <img
-                  src="/kop-pondok.png"
-                  alt="Pusat Tahfidzul Qur'an Jamal Al-Haddad Tulang Bawang"
-                  className="letterhead-img"
-                />
-              </div>
-
-              <div className="spacer-header-top"></div>
-
-              {/* Judul Dokumen */}
-              <div className="doc-header-formal">
-                <div className="arabic title-ar">كَشْفُ دَرَجَاتِ تَحْفِيْظِ الْقُرْآنِ الْكَرِيْمِ لِجَمِيْعِ الطَّالِبَاتِ</div>
-                <h1 className="doc-title-formal title-rapor-tahfidz">
-                  Rekapitulasi Nilai & Peringkat Tahfidz Kelas {selectedKelas}
-                </h1>
-              </div>
-
-              <div className="spacer-header-bottom"></div>
-
-              {/* Info Kelas & Periode */}
-              <table className="student-info-formal-lg" style={{ marginBottom: '10px' }}>
-                <tbody>
-                  <tr>
-                    <td className="info-label">Kelas / Tingkat</td>
-                    <td className="info-colon">:</td>
-                    <td className="info-val bold">{KELAS_BILINGUAL[selectedKelas] || selectedKelas}</td>
-
-                    <td className="info-label">Semester</td>
-                    <td className="info-colon">:</td>
-                    <td className="info-val bold">{SEMESTER_BILINGUAL[selectedSemester] || selectedSemester}</td>
-                  </tr>
-                  <tr>
-                    <td className="info-label">Tahun Pelajaran</td>
-                    <td className="info-colon">:</td>
-                    <td className="info-val">{tahunPelajaran}</td>
-
-                    <td className="info-label">Total Santriwati</td>
-                    <td className="info-colon">:</td>
-                    <td className="info-val bold">{statsKelas.total} Orang</td>
-                  </tr>
-                </tbody>
-              </table>
-
-              {/* Ringkasan Statistik Kelas */}
-              <div className="summary-cards-4col" style={{ marginBottom: '12px' }}>
-                <div className="summary-card-item">
-                  <div className="summary-card-label">Santri Dinilai</div>
-                  <div className="summary-card-val" style={{ color: '#000000' }}>{statsKelas.countDinilai} / {statsKelas.total}</div>
+                  <div className="summary-card-item">
+                    <div className="summary-card-label">Rata-rata Kelas</div>
+                    <div className="summary-card-val" style={{ color: '#000000' }}>{statsKelas.rataRataKelas}</div>
+                  </div>
+                  <div className="summary-card-item">
+                    <div className="summary-card-label">Nilai Tertinggi</div>
+                    <div className="summary-card-val" style={{ color: '#000000' }}>{statsKelas.nilaiTertinggi}</div>
+                  </div>
+                  <div className="summary-card-item">
+                    <div className="summary-card-label">Ketuntasan (≥80)</div>
+                    <div className="summary-card-val" style={{ color: '#000000' }}>{statsKelas.persenTuntas}%</div>
+                  </div>
                 </div>
-                <div className="summary-card-item">
-                  <div className="summary-card-label">Rata-rata Kelas</div>
-                  <div className="summary-card-val" style={{ color: '#000000' }}>{statsKelas.rataRataKelas}</div>
-                </div>
-                <div className="summary-card-item">
-                  <div className="summary-card-label">Nilai Tertinggi</div>
-                  <div className="summary-card-val" style={{ color: '#000000' }}>{statsKelas.nilaiTertinggi}</div>
-                </div>
-                <div className="summary-card-item">
-                  <div className="summary-card-label">Ketuntasan (≥80)</div>
-                  <div className="summary-card-val" style={{ color: '#000000' }}>{statsKelas.persenTuntas}%</div>
-                </div>
-              </div>
 
-              {/* Tabel Leger Nilai Kelas */}
-              <table className="rekap-table-formal">
-                <thead>
-                  <tr>
-                    <th style={{ width: '38px' }}>No</th>
-                    <th style={{ width: '52px' }}>Rank</th>
-                    <th style={{ width: '85px' }}>NIS</th>
-                    <th>Nama Santriwati</th>
-                    <th style={{ width: '105px' }}>Hafalan Teruji</th>
-                    <th style={{ width: '85px' }}>Rata-rata</th>
-                    <th style={{ width: '115px' }}>Predikat</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {santriKelas.map((santri, idx) => {
-                    const isTahsin = Boolean(santri.is_tahsin);
-                    const calcTahfidz = santri.calc || hitungRapor(santri.nilaiJuz || {});
-                    const calcTahsin = isTahsin ? hitungRaporTahsin(santri.nilaiTahsin || {}) : null;
-                    const effectiveCalc = (isTahsin && calcTahsin && calcTahsin.count > 0)
-                      ? calcTahsin
-                      : calcTahfidz;
-                    const isRasib = effectiveCalc.predikatAkhir === 'راسب';
+                {/* Tabel Leger Nilai Kelas */}
+                <table className="rekap-table-formal">
+                  <thead>
+                    <tr>
+                      <th style={{ width: '38px' }}>No</th>
+                      <th style={{ width: '52px' }}>Rank</th>
+                      <th style={{ width: '85px' }}>NIS</th>
+                      <th>Nama Santriwati</th>
+                      <th style={{ width: '105px' }}>Hafalan Teruji</th>
+                      <th style={{ width: '85px' }}>Rata-rata</th>
+                      <th style={{ width: '115px' }}>Predikat</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {santriKelas.map((santri, idx) => {
+                      const isTahsin = Boolean(santri.is_tahsin);
+                      const calcTahfidz = santri.calc || hitungRapor(santri.nilaiJuz || {});
+                      const calcTahsin = isTahsin ? hitungRaporTahsin(santri.nilaiTahsin || {}) : null;
+                      const effectiveCalc = (isTahsin && calcTahsin && calcTahsin.count > 0)
+                        ? calcTahsin
+                        : calcTahfidz;
+                      const isRasib = effectiveCalc.predikatAkhir === 'راسب';
 
-                    return (
-                      <tr key={santri.id}>
-                        <td style={{ textAlign: 'center', fontWeight: 600, color: '#64748b' }}>
-                          {idx + 1}
-                        </td>
-                        <td style={{ textAlign: 'center', fontWeight: 700, fontSize: '8.5pt' }}>
-                          {santri.ranking && santri.ranking !== '-' ? (
-                            santri.ranking
-                          ) : (
-                            <span style={{ color: '#94a3b8' }}>—</span>
-                          )}
-                        </td>
-                        <td style={{ fontSize: '8.5pt' }}>{santri.nis || santri.id}</td>
-                        <td style={{ fontWeight: 600 }}>
-                          <span>{santri.nama}</span>
-                          {isTahsin && (
-                            <span className="badge-tahsin-tag" title="Program Tahsin Al-Qur'an">
-                              [Tahsin]
-                            </span>
-                          )}
-                        </td>
-                        <td style={{ textAlign: 'center', fontWeight: 600 }}>
-                          {isTahsin ? (
-                            santri.jumlahHafalan && String(santri.jumlahHafalan).trim() !== '' ? (
-                              <span>{santri.jumlahHafalan}</span>
-                            ) : calcTahfidz.count > 0 ? (
-                              `${calcTahfidz.count} Juz`
+                      return (
+                        <tr key={santri.id}>
+                          <td style={{ textAlign: 'center', fontWeight: 600, color: '#64748b' }}>
+                            {idx + 1}
+                          </td>
+                          <td style={{ textAlign: 'center', fontWeight: 700, fontSize: '8.5pt' }}>
+                            {santri.ranking && santri.ranking !== '-' ? (
+                              santri.ranking
                             ) : (
-                              <span style={{ color: '#047857', fontSize: '8.5pt' }}>Tahsin</span>
-                            )
-                          ) : (
-                            calcTahfidz.count > 0 ? `${calcTahfidz.count} Juz` : '—'
-                          )}
-                        </td>
-                        <td style={{ textAlign: 'center', fontWeight: 700, color: effectiveCalc.count > 0 ? '#000000' : '#94a3b8' }}>
-                          {effectiveCalc.count > 0 ? effectiveCalc.rataRata : '—'}
-                        </td>
-                        <td style={{ textAlign: 'center' }}>
-                          {effectiveCalc.count > 0 ? (
-                            <span
-                              style={{
-                                color: isRasib ? '#dc2626' : '#111827',
-                                fontWeight: isRasib ? 700 : 600,
-                                fontSize: '8pt',
-                                whiteSpace: 'nowrap'
-                              }}
-                            >
-                              <strong className="arabic">{effectiveCalc.predikatAkhir}</strong> {(isTahsin ? PREDIKAT_TAHSIN_LABEL_ID : PREDIKAT_LABEL_ID)[effectiveCalc.predikatAkhir] ? `(${(isTahsin ? PREDIKAT_TAHSIN_LABEL_ID : PREDIKAT_LABEL_ID)[effectiveCalc.predikatAkhir]})` : ''}
-                            </span>
-                          ) : (
-                            <span style={{ color: '#94a3b8', fontSize: '8pt' }}>—</span>
-                          )}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                              <span style={{ color: '#94a3b8' }}>—</span>
+                            )}
+                          </td>
+                          <td style={{ fontSize: '8.5pt' }}>{santri.nis || santri.id}</td>
+                          <td style={{ fontWeight: 600 }}>
+                            <span>{santri.nama}</span>
+                            {isTahsin && (
+                              <span className="badge-tahsin-tag" title="Program Tahsin Al-Qur'an">
+                                [Tahsin]
+                              </span>
+                            )}
+                          </td>
+                          <td style={{ textAlign: 'center', fontWeight: 600 }}>
+                            {isTahsin ? (
+                              santri.jumlahHafalan && String(santri.jumlahHafalan).trim() !== '' ? (
+                                <span>{santri.jumlahHafalan}</span>
+                              ) : calcTahfidz.count > 0 ? (
+                                `${calcTahfidz.count} Juz`
+                              ) : (
+                                <span style={{ color: '#047857', fontSize: '8.5pt' }}>Tahsin</span>
+                              )
+                            ) : (
+                              calcTahfidz.count > 0 ? `${calcTahfidz.count} Juz` : '—'
+                            )}
+                          </td>
+                          <td style={{ textAlign: 'center', fontWeight: 700, color: effectiveCalc.count > 0 ? '#000000' : '#94a3b8' }}>
+                            {effectiveCalc.count > 0 ? effectiveCalc.rataRata : '—'}
+                          </td>
+                          <td style={{ textAlign: 'center' }}>
+                            {effectiveCalc.count > 0 ? (
+                              <span
+                                style={{
+                                  color: isRasib ? '#dc2626' : '#111827',
+                                  fontWeight: isRasib ? 700 : 600,
+                                  fontSize: '8pt',
+                                  whiteSpace: 'nowrap'
+                                }}
+                              >
+                                <strong className="arabic">{effectiveCalc.predikatAkhir}</strong> {(isTahsin ? PREDIKAT_TAHSIN_LABEL_ID : PREDIKAT_LABEL_ID)[effectiveCalc.predikatAkhir] ? `(${(isTahsin ? PREDIKAT_TAHSIN_LABEL_ID : PREDIKAT_LABEL_ID)[effectiveCalc.predikatAkhir]})` : ''}
+                              </span>
+                            ) : (
+                              <span style={{ color: '#94a3b8', fontSize: '8pt' }}>—</span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
 
-              {/* Tanda Tangan Formal */}
-              <div className="signature-container-formal" style={{ marginTop: '24px' }}>
-                <div className="signature-col-formal">
-                  <div className="sig-role-formal">
-                    Mengetahui, <span className="arabic">(معرفة)</span>
+                {/* Tanda Tangan Formal */}
+                <div className="signature-container-formal" style={{ marginTop: '24px' }}>
+                  <div className="signature-col-formal">
+                    <div className="sig-role-formal">
+                      Mengetahui, <span className="arabic">(معرفة)</span>
+                    </div>
+                    <div className="sig-role-formal bold">
+                      Mudir
+                    </div>
+                    <div className="sig-space-formal"></div>
+                    <div className="sig-name-box">
+                      <div className="sig-name-ar-spacer">&nbsp;</div>
+                      <div className="sig-line-formal">
+                        ( <span className="sig-solid-line"></span> )
+                      </div>
+                    </div>
                   </div>
-                  <div className="sig-role-formal bold">
-                    Mudir
-                  </div>
-                  <div className="sig-space-formal"></div>
-                  <div className="sig-name-box">
-                    <div className="sig-name-ar-spacer">&nbsp;</div>
-                    <div className="sig-line-formal">
-                      ( <span className="sig-solid-line"></span> )
+
+                  <div className="signature-col-formal">
+                    <div className="sig-date-formal">
+                      Tulang Bawang, {formattedDate}
+                    </div>
+                    <div className="sig-role-formal bold">
+                      Pembina Tahfidz <span className="arabic">(رئيسة قسم التحفيظ)</span>
+                    </div>
+                    <div className="sig-space-formal"></div>
+                    <div className="sig-name-box">
+                      <div className="arabic sig-name-ar">يينى رحمواتـى</div>
+                      <div className="sig-name-latin">YENI RAHMAWATI</div>
                     </div>
                   </div>
                 </div>
 
-                <div className="signature-col-formal">
-                  <div className="sig-date-formal">
-                    Tulang Bawang, {formattedDate}
-                  </div>
-                  <div className="sig-role-formal bold">
-                    Pembina Tahfidz <span className="arabic">(رئيسة قسم التحفيظ)</span>
-                  </div>
-                  <div className="sig-space-formal"></div>
-                  <div className="sig-name-box">
-                    <div className="arabic sig-name-ar">يينى رحمواتـى</div>
-                    <div className="sig-name-latin">YENI RAHMAWATI</div>
-                  </div>
+                {/* Footer */}
+                <div className="doc-footer-formal" style={{ marginTop: 'auto' }}>
+                  <span>Rekapitulasi E-Rapor Tahfidz PPTQ Jamal Yusuf Al-Haddad • Dicetak pada {new Date().toLocaleDateString('id-ID')}</span>
                 </div>
               </div>
-
-              {/* Footer */}
-              <div className="doc-footer-formal" style={{ marginTop: 'auto' }}>
-                <span>Rekapitulasi E-Rapor Tahfidz PPTQ Jamal Yusuf Al-Haddad • Dicetak pada {new Date().toLocaleDateString('id-ID')}</span>
-              </div>
-            </div>
-          )}
+            )}
           </div>
         </div>
       </div>
