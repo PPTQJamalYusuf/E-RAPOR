@@ -2151,20 +2151,20 @@ body {
 }
 
 .student-info-formal-lg .info-label {
-  width: 22%;
+  width: 19%;
   font-weight: 700;
   color: #1f2937;
   white-space: nowrap;
 }
 
 .student-info-formal-lg .info-colon {
-  width: 2%;
+  width: 1.5%;
   text-align: center;
   font-weight: 700;
 }
 
 .student-info-formal-lg .info-val {
-  width: 26%;
+  width: 29.5%;
   color: #111827;
   font-size: 9.8pt;
 }

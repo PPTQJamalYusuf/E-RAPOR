@@ -12,7 +12,8 @@ import {
   PREDIKAT_TAHSIN_LABEL_ID,
   getCatatanTahfidz,
   getCatatanTahsin,
-  parseCatatan
+  parseCatatan,
+  formatJumlahHafalanParts
 } from '../utils/tahfidzCalc';
 import { usePrintDocumentTitle, executePrintWithTitle, calculateFitZoom } from '../utils/printTitleHelper';
 
@@ -89,17 +90,18 @@ export default function PrintRaporModal({ santri, ranking, onClose, currentPerio
     return n.toString().split('').map(d => arabicDigits[d] || d).join('');
   };
 
-  const formatJumlahHafalan = (val, count) => {
-    if (val && String(val).trim() !== '') {
-      const trimmed = String(val).trim();
-      const matchNum = trimmed.match(/^(\d+)(\s*Juz)?$/i);
-      if (matchNum) {
-        const n = matchNum[1];
-        return `Juz ${toArabicNum(n)}`;
-      }
-      return trimmed;
-    }
-    return count > 0 ? `Juz ${toArabicNum(count)}` : 'Belum Diuji (—)';
+  const renderJumlahHafalan = (val, count) => {
+    const { latin, arabic, isLong } = formatJumlahHafalanParts(val, count);
+    return (
+      <span style={isLong ? { fontSize: '8.6pt', whiteSpace: 'nowrap', display: 'inline-block' } : undefined}>
+        {latin}
+        {arabic && (
+          <>
+            {' '}(<span className="arabic" dir="rtl" style={{ unicodeBidi: 'isolate' }}>{arabic}</span>)
+          </>
+        )}
+      </span>
+    );
   };
 
   // Sub-Tabel Vertikal 15 Juz per Kolom
@@ -233,7 +235,7 @@ export default function PrintRaporModal({ santri, ranking, onClose, currentPerio
             </td>
             <td className="info-colon">:</td>
             <td className="info-val bold">
-              {formatJumlahHafalan(santri.jumlahHafalan, calc.count)}
+              {renderJumlahHafalan(santri.jumlahHafalan, calc.count)}
             </td>
           </tr>
         </tbody>
@@ -470,7 +472,7 @@ export default function PrintRaporModal({ santri, ranking, onClose, currentPerio
             </td>
             <td className="info-colon">:</td>
             <td className="info-val bold">
-              {formatJumlahHafalan(santri.jumlahHafalan, calc.count)}
+              {renderJumlahHafalan(santri.jumlahHafalan, calc.count)}
             </td>
           </tr>
         </tbody>

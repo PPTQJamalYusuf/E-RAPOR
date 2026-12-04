@@ -351,3 +351,39 @@ export function parseCatatan(rawCatatan) {
   }
   return { text: str, doa: '' };
 }
+
+/**
+ * Mengubah angka Latin ke angka Arab-Hindi (٠–٩).
+ */
+export function toArabicDigits(n) {
+  const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+  return String(n).split('').map(d => arabicDigits[d] || d).join('');
+}
+
+/**
+ * Memformat Jumlah Hafalan dengan memisahkan bagian Latin dan Arab di dalam tanda kurung
+ * agar arah baca (bidi) tanda kurung dan angka Arab tidak terbalik atau terpotong.
+ */
+export function formatJumlahHafalanParts(val, count) {
+  if (val && String(val).trim() !== '') {
+    const trimmed = String(val).trim();
+    const matchNum = trimmed.match(/^(\d+)(\s*Juz)?$/i);
+    if (matchNum) {
+      return { latin: `Juz ${toArabicDigits(matchNum[1])}`, arabic: '', isLong: false };
+    }
+    const matchBidi = trimmed.match(/^(.*?)\s*\(([^)]*[\u0600-\u06FF][^)]*)\)\s*$/);
+    if (matchBidi) {
+      return {
+        latin: matchBidi[1].trim(),
+        arabic: matchBidi[2].trim(),
+        isLong: trimmed.length > 20
+      };
+    }
+    return { latin: trimmed, arabic: '', isLong: trimmed.length > 22 };
+  }
+  return {
+    latin: count > 0 ? `Juz ${toArabicDigits(count)}` : 'Belum Diuji (—)',
+    arabic: '',
+    isLong: false
+  };
+}
