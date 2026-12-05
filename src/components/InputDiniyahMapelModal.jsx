@@ -31,8 +31,12 @@ export default function InputDiniyahMapelModal({
     });
     setScores(initialMap);
     setIsDirty(false);
-    setSavedSuccess(false);
   }, [selectedKelas, selectedMapel, santriKelas]);
+
+  // Reset notifikasi sukses hanya saat kelas atau mapel diganti
+  useEffect(() => {
+    setSavedSuccess(false);
+  }, [selectedKelas, selectedMapel]);
 
   const handleScoreChange = (santriId, val) => {
     if (val === '') {
@@ -69,7 +73,7 @@ export default function InputDiniyahMapelModal({
     }));
 
     try {
-      await onSaveBatch(selectedMapel, updates);
+      await onSaveBatch(selectedKelas, selectedMapel, updates);
       setIsDirty(false);
       setSavedSuccess(true);
       setTimeout(() => setSavedSuccess(false), 3000);
