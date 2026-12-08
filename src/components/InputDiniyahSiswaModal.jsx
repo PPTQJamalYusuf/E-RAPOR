@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, Save, MessageSquare, BookOpen, AlertCircle } from 'lucide-react';
-import { MATA_PELAJARAN_DINIYAH, getPredikatDiniyah, hitungRaporDiniyah, PREDIKAT_DINIYAH_COLORS } from '../utils/diniyahCalc';
+import { getMapelDiniyahByKelas, getPredikatDiniyah, hitungRaporDiniyah, PREDIKAT_DINIYAH_COLORS } from '../utils/diniyahCalc';
 import { formatNamaKelas } from '../utils/tahfidzCalc';
 
 export default function InputDiniyahSiswaModal({
@@ -126,7 +126,7 @@ export default function InputDiniyahSiswaModal({
                 </tr>
               </thead>
               <tbody>
-                {MATA_PELAJARAN_DINIYAH.map((m, idx) => {
+                {getMapelDiniyahByKelas(santri.kelas).map((m, idx) => {
                   const val = nilaiMapel[m.id] ?? '';
                   const pred = getPredikatDiniyah(val);
                   const colorP = PREDIKAT_DINIYAH_COLORS[pred] || PREDIKAT_DINIYAH_COLORS['-'];

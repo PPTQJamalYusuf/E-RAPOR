@@ -10,7 +10,7 @@
 
 import { recordActivityLog } from '../lib/supabase';
 import { KRITERIA_TAHSIN, formatNamaKelas } from './tahfidzCalc';
-import { MATA_PELAJARAN_DINIYAH } from './diniyahCalc';
+import { getMapelDiniyahByKelas } from './diniyahCalc';
 
 const MAX_SUMMARY_ITEMS = 3;
 
@@ -143,7 +143,7 @@ export function buildDiniyahSiswaDiff(oldSantri, newNilaiMapel, newCatatan) {
   const oldMapel = oldSantri.nilaiDiniyah || {};
   const nextMapel = newNilaiMapel || {};
 
-  MATA_PELAJARAN_DINIYAH.forEach((m) => {
+  getMapelDiniyahByKelas(oldSantri.kelas).forEach((m) => {
     const oldVal = normalizeValue(oldMapel[m.id], true);
     const newVal = normalizeValue(nextMapel[m.id], true);
     if (oldVal !== newVal) {
@@ -178,7 +178,7 @@ export function buildDiniyahSiswaDiff(oldSantri, newNilaiMapel, newCatatan) {
 export function buildBatchDiniyahDiff(santriList, kelas, mapelId, updates) {
   if (!updates || updates.length === 0) return null;
 
-  const mapelInfo = MATA_PELAJARAN_DINIYAH.find((m) => m.id === mapelId);
+  const mapelInfo = getMapelDiniyahByKelas(kelas).find((m) => m.id === mapelId);
   const mapelLabel = mapelInfo?.labelId || mapelId;
   const kelasLabel = formatNamaKelas(kelas);
 

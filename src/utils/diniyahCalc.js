@@ -15,6 +15,21 @@ export const MATA_PELAJARAN_DINIYAH = [
   { id: 'hadits', labelAr: 'حفظ الأحاديث', labelId: 'Hafalan Hadits', nama: 'Hafalan Hadits', arab: 'حفظ الأحاديث' }
 ];
 
+/**
+ * Mengembalikan daftar 8 mata pelajaran Diniyah sesuai kelas.
+ * Khusus Kelas 6 ('السادس' / '6' / 'Kelas 6'), slot ke-2 ('tajwid') ditampilkan sebagai Ushul Tafsir (أصول التفسير).
+ */
+export function getMapelDiniyahByKelas(kelas) {
+  const clean = String(kelas || '').trim();
+  const isKelas6 = clean === 'السادس' || clean === '6' || clean === 'Kelas 6';
+  if (!isKelas6) return MATA_PELAJARAN_DINIYAH;
+  return MATA_PELAJARAN_DINIYAH.map((m) =>
+    m.id === 'tajwid'
+      ? { ...m, labelAr: 'أصول التفسير', labelId: 'Ushul Tafsir', nama: 'Ushul Tafsir', arab: 'أصول التفسير' }
+      : m
+  );
+}
+
 // 2. KKM & Predikat Diniyah Resmi (Sesuai Rumus Excel: >=90 Mumtaz, >=80 Jayyid Jiddan, >=70 Jayyid, >=60 Maqbul, <60 Rasib)
 export function getPredikatDiniyah(nilai) {
   if (nilai === null || nilai === undefined || nilai === '') return '';

@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { X, Printer, BookOpen, Award, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
 import { 
-  MATA_PELAJARAN_DINIYAH, 
+  getMapelDiniyahByKelas, 
   hitungRaporDiniyah, 
   hitungRankingDiniyah,
   PREDIKAT_DINIYAH_LABEL_ID,
@@ -358,7 +358,7 @@ export default function PrintKelasDiniyahModal({ santriList = [], initialKelas =
                       <th style={{ width: '42px' }}>Rank</th>
                       <th style={{ width: '85px' }}>NIS</th>
                       <th style={{ textAlign: 'left', paddingLeft: '8px' }}>Nama Santriwati</th>
-                      {MATA_PELAJARAN_DINIYAH.map(m => (
+                      {getMapelDiniyahByKelas(selectedKelas).map(m => (
                         <th key={m.id} style={{ width: '45px', fontSize: '7.8pt' }} title={m.labelId || m.nama}>
                           <div>{(m.labelId || m.nama).slice(0, 5)}</div>
                           <div className="arabic" style={{ fontSize: '8pt', color: '#86efac' }}>
@@ -387,7 +387,7 @@ export default function PrintKelasDiniyahModal({ santriList = [], initialKelas =
                           </td>
                           <td style={{ fontSize: '8pt', textAlign: 'center' }}>{santri.nis || santri.id}</td>
                           <td style={{ textAlign: 'left', paddingLeft: '8px', fontWeight: 600 }}>{santri.nama}</td>
-                          {MATA_PELAJARAN_DINIYAH.map(m => {
+                          {getMapelDiniyahByKelas(selectedKelas).map(m => {
                             const val = santri.nilaiDiniyah?.[m.id];
                             return (
                               <td key={m.id} style={{ textAlign: 'center', fontSize: '8.5pt', fontWeight: val ? 700 : 400 }}>

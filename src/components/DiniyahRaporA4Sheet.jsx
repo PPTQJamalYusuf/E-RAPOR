@@ -1,5 +1,5 @@
 import React from 'react';
-import { MATA_PELAJARAN_DINIYAH, getPredikatDiniyah, hitungRaporDiniyah, PREDIKAT_DINIYAH_LABEL_ID } from '../utils/diniyahCalc';
+import { getMapelDiniyahByKelas, getPredikatDiniyah, hitungRaporDiniyah, PREDIKAT_DINIYAH_LABEL_ID } from '../utils/diniyahCalc';
 import { formatNamaKelas, SEMESTER_BILINGUAL } from '../utils/tahfidzCalc';
 
 /**
@@ -141,7 +141,7 @@ export default function DiniyahRaporA4Sheet({
           </tr>
         </thead>
         <tbody>
-          {MATA_PELAJARAN_DINIYAH.map((m, idx) => {
+          {getMapelDiniyahByKelas(santri.kelas).map((m, idx) => {
             const rawVal = santri.nilaiDiniyah?.[m.id];
             const hasVal = rawVal !== undefined && rawVal !== null && rawVal !== '';
             const numVal = hasVal ? Number(rawVal) : null;

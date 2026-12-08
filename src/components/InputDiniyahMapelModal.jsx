@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, Save, CheckCircle, ArrowDown, HelpCircle, BookOpen } from 'lucide-react';
-import { MATA_PELAJARAN_DINIYAH, getPredikatDiniyah, PREDIKAT_DINIYAH_COLORS } from '../utils/diniyahCalc';
+import { getMapelDiniyahByKelas, getPredikatDiniyah, PREDIKAT_DINIYAH_COLORS } from '../utils/diniyahCalc';
 import { formatNamaKelas } from '../utils/tahfidzCalc';
 
 export default function InputDiniyahMapelModal({
@@ -85,7 +85,8 @@ export default function InputDiniyahMapelModal({
     }
   };
 
-  const mapelInfo = MATA_PELAJARAN_DINIYAH.find(m => m.id === selectedMapel) || MATA_PELAJARAN_DINIYAH[0];
+  const mapelList = getMapelDiniyahByKelas(selectedKelas);
+  const mapelInfo = mapelList.find(m => m.id === selectedMapel) || mapelList[0];
 
   return (
     <div className="modal-overlay" onClick={(e) => { if (e.target === e.currentTarget && !isDirty) onClose(); }}>
@@ -138,7 +139,7 @@ export default function InputDiniyahMapelModal({
                 onChange={(e) => setSelectedMapel(e.target.value)}
                 style={{ width: '100%', padding: '6px 10px', borderRadius: '6px', border: '1.5px solid #6366f1', background: '#e0e7ff', fontWeight: 800, fontSize: '0.88rem', color: '#312e81' }}
               >
-                {MATA_PELAJARAN_DINIYAH.map(m => (
+                {mapelList.map(m => (
                   <option key={m.id} value={m.id}>
                     {m.labelId} ({m.labelAr})
                   </option>
