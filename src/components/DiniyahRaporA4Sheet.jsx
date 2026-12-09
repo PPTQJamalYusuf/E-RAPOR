@@ -269,7 +269,22 @@ export default function DiniyahRaporA4Sheet({
           <div className="sig-role-line bold">
             <span className="arabic" style={{ fontSize: '11.5pt', fontWeight: 'bold' }}>رئيس قسم التربية والتعليم</span>
           </div>
-          <div className="sig-space-formal"></div>
+          <div className="sig-space-formal" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', zIndex: 5 }}>
+            <img
+              src="/ttd-ibnuchoiriyan.png"
+              alt="TTD Kabag. Pendidikan & Tarbiyah"
+              style={{
+                maxHeight: '68px',
+                maxWidth: '165px',
+                width: 'auto',
+                height: 'auto',
+                objectFit: 'contain',
+                mixBlendMode: 'multiply',
+                pointerEvents: 'none',
+                userSelect: 'none'
+              }}
+            />
+          </div>
           <div className="sig-name-box">
             <div className="arabic sig-name-ar" style={{ fontSize: '12pt', fontWeight: 'bold' }}>
               ابن خيرية
