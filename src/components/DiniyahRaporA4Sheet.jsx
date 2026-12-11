@@ -1,6 +1,6 @@
 import React from 'react';
-import { getMapelDiniyahByKelas, getPredikatDiniyah, hitungRaporDiniyah, PREDIKAT_DINIYAH_LABEL_ID } from '../utils/diniyahCalc';
-import { formatNamaKelas, SEMESTER_BILINGUAL } from '../utils/tahfidzCalc';
+import { getMapelDiniyahByKelas, getPredikatDiniyah, hitungRaporDiniyah, PREDIKAT_DINIYAH_LABEL_ID, getCatatanDiniyah } from '../utils/diniyahCalc';
+import { formatNamaKelas, SEMESTER_BILINGUAL, parseCatatan } from '../utils/tahfidzCalc';
 
 /**
  * Komponen Tunggal Lembar Rapor Diniyah A4 Formal
@@ -250,10 +250,35 @@ export default function DiniyahRaporA4Sheet({
         <div className="catatan-title-formal">
           <span>C. Catatan</span>
         </div>
-        <div className="catatan-content-formal" style={{ fontSize: '9.5pt', lineHeight: 1.35, minHeight: '30px', color: '#000000' }}>
-          {santri.catatanDiniyah || santri.catatan || ''}
+        <div className="catatan-content-formal" style={{ fontSize: '9.2pt', lineHeight: 1.35, minHeight: '24px', color: '#000000' }}>
+          {(() => {
+            const rawNote = getCatatanDiniyah(calc.predikatAkhir, santri.catatanDiniyah || santri.catatan);
+            const { text, doa } = parseCatatan(rawNote);
+            if (!text && !doa) return null;
+            return (
+              <>
+                {text && <div className="catatan-text-id">{text}</div>}
+                {doa && (
+                  <div
+                    className="catatan-doa-ar"
+                    dir="rtl"
+                    style={{
+                      textAlign: 'right',
+                      textAlignLast: 'right',
+                      direction: 'rtl',
+                      display: 'block',
+                      width: '100%',
+                      fontFamily: "'Amiri', serif"
+                    }}
+                  >
+                    {doa}
+                  </div>
+                )}
+              </>
+            );
+          })()}
         </div>
-        {!(santri.catatanDiniyah || santri.catatan) && <div className="catatan-dotted-line"></div>}
+        {!getCatatanDiniyah(calc.predikatAkhir, santri.catatanDiniyah || santri.catatan) && <div className="catatan-dotted-line"></div>}
       </div>
 
       {/* SPASI 4: Form ttd (ditarik lebih ke atas agar proporsional) */}

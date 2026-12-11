@@ -204,7 +204,7 @@ export default function InputDiniyahSiswaModal({
               maxLength={300}
               value={catatan}
               onChange={(e) => setCatatan(e.target.value)}
-              placeholder="Tuliskan evaluasi perkembangan pembelajaran kitab dan materi diniyah santriwati di sini..."
+              placeholder="Kosongkan untuk otomatis mencetak kalimat evaluasi resmi Diniyah sesuai predikat nilai, atau ketik catatan khusus santri di sini..."
               className="catatan-pembina-textarea"
               style={{ width: '100%', boxSizing: 'border-box' }}
             />

@@ -132,3 +132,28 @@ export function hitungRankingDiniyah(santriList) {
     };
   });
 }
+
+/**
+ * Template Catatan Evaluasi Otomatis Resmi Rapor Diniyah (tanpa harakat pada doa Arab)
+ */
+export const CATATAN_OTOMATIS_DINIYAH = {
+  'ممتاز': "Ananda menunjukkan penguasaan materi diniyyah yang sangat baik. Memiliki pemahaman yang kuat, semangat belajar yang tinggi, serta mampu mengikuti pembelajaran dengan baik. Pertahankan prestasi dan terus tingkatkan kesungguhan dalam menuntut ilmu agar ilmu yang diperoleh semakin bermanfaat.\nبارك الله فيك، وزادك الله علما وفهما وعملا صالحا.",
+  'جيّد جدا': "Ananda telah menunjukkan hasil belajar yang baik dan mampu memahami sebagian besar materi yang diajarkan. Terus tingkatkan ketekunan, kedisiplinan, dan semangat dalam mengulang pelajaran agar memperoleh hasil yang lebih maksimal.\nوفقك الله وفتح عليك أبواب العلم والخير.",
+  'جيّد': "Ananda telah berusaha mengikuti pembelajaran dengan cukup baik. Namun, masih perlu meningkatkan kesungguhan dalam belajar, mengulang materi, serta memperhatikan penjelasan guru agar pemahaman semakin berkembang.\nأعانك الله على طلب العلم ورزقك الهمة والنجاح.",
+  'مقبول': "Ananda perlu meningkatkan keseriusan dan kedisiplinan dalam mengikuti pembelajaran. Perbanyak murojaah, latihan, dan bertanya apabila terdapat materi yang belum dipahami. Jangan mudah menyerah dan terus berusaha memperbaiki hasil belajar.\nنسأل الله أن ييسر أمرك ويرزقك النجاح والتوفيق.",
+  'راسب': "Ananda masih memerlukan bimbingan dan pendampingan lebih dalam memahami materi diniyyah. Diharapkan lebih bersungguh-sungguh, meningkatkan kedisiplinan, serta meluangkan waktu untuk belajar dan mengulang pelajaran secara rutin. Jadikan hasil ini sebagai motivasi untuk memperbaiki diri.\nلا تيأسي، واجتهدي، فإن الله مع الصابرين والمجتهدين."
+};
+
+// Aliases tanpa tasydid/shaddah
+CATATAN_OTOMATIS_DINIYAH['جيد جدا'] = CATATAN_OTOMATIS_DINIYAH['جيّد جدا'];
+CATATAN_OTOMATIS_DINIYAH['جيد'] = CATATAN_OTOMATIS_DINIYAH['جيّد'];
+
+/**
+ * Mengambil catatan evaluasi Diniyah (memprioritaskan catatan khusus manual guru jika ada)
+ */
+export function getCatatanDiniyah(predikat, customCatatan) {
+  if (customCatatan && typeof customCatatan === 'string' && customCatatan.trim() !== '') {
+    return customCatatan.trim();
+  }
+  return CATATAN_OTOMATIS_DINIYAH[predikat] || '';
+}
